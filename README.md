@@ -38,6 +38,37 @@ llm-wiki-demo --help
 python -m llm_wiki_demo --help
 ```
 
+## Web 控制台
+
+项目内置基于 React、Mantine 和 Tabler Icons 的本地 Web 控制台。启动命令：
+
+```powershell
+cd D:\llm_wiki\demo
+python -m llm_wiki_demo serve
+```
+
+默认地址是 `http://127.0.0.1:8765/`，程序会自动打开浏览器。若不希望自动打开：
+
+```powershell
+python -m llm_wiki_demo serve --no-browser
+```
+
+控制台提供：
+
+- 左侧工作区与 L0/L1/L2 虚拟目录树，可单击 Markdown 文件预览；
+- 左侧栏可从边缘拖动调整宽度，也可通过顶部图标折叠或展开；宽度和折叠状态保存在浏览器本地；
+- 通过表单完成工作区创建、文件入库、Wiki 编译、语义检索和索引重建；
+- `find` 结果提供卡片视图和格式化 JSON 视图，展示层级、得分、路径和正文预览；
+- 工作区状态、来源数量、语义目录和 SQLite 向量索引状态概览。
+
+Web 控制台只展示并管理项目根目录下的 `workspace/`：
+
+```text
+D:\llm_wiki\demo\workspace\<工作区名称>
+```
+
+前端创建的新工作区也只能写入该目录的直接子目录，不能通过绝对路径或 `..` 跳出。现有的项目根目录 `workspace_1` 不会显示；如需展示，应将完整工作区目录放到 `workspace/` 下。入库时的材料来源路径仍可在表单中指定。
+
 ## 配置模型
 
 实时编译使用以下环境变量：
@@ -315,6 +346,7 @@ llm-wiki-demo resolve <wiki-page> <conflict-id> --replacement <sentence>
 llm-wiki-demo status [--workspace <workspace>]
 llm-wiki-demo reindex [--workspace <workspace>]
 llm-wiki-demo find <query> [--workspace <workspace>] [--under <directory>] [--level 0,1,2]
+llm-wiki-demo serve [--host 127.0.0.1] [--port 8765] [--no-browser]
 ```
 
 除 `init` 外，`--workspace` 的默认值是当前目录下的 `./demo-vault`。

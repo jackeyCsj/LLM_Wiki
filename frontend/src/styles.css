@@ -1,0 +1,104 @@
+:root {
+  color: #202838;
+  background: #f6f8fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f8fb; }
+
+.topbar {
+  border-bottom: 1px solid #e8ebf1;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(145deg, #635bff, #4c6ef5);
+  box-shadow: 0 7px 18px rgba(76, 110, 245, 0.22);
+}
+
+.sidebar { border-right: 1px solid #e8ebf1; background: #fbfcfe; overflow: visible; }
+.sidebar-resizer {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  right: -5px;
+  width: 10px;
+  height: 100%;
+  cursor: col-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+.sidebar-resizer::before {
+  content: '';
+  position: absolute;
+  inset: 0 4px;
+  background: transparent;
+  transition: background .15s ease;
+}
+.sidebar-resizer:hover::before,
+.sidebar-resizer:active::before { background: #a5b4fc; }
+.sidebar-resizer-grip {
+  position: relative;
+  width: 3px;
+  height: 38px;
+  border-radius: 99px;
+  background: #d8dde8;
+  opacity: 0;
+  transition: opacity .15s ease, background .15s ease;
+}
+.sidebar-resizer:hover .sidebar-resizer-grip,
+.sidebar-resizer:active .sidebar-resizer-grip { opacity: 1; background: #748ffc; }
+.main-shell { min-height: 100vh; background: #f6f8fb; }
+.content-wrap { max-width: 1220px; margin: 0 auto; padding: 34px 36px 72px; }
+
+.workspace-block { border-radius: 12px; margin-bottom: 4px; overflow: hidden; }
+.workspace-block-active { background: rgba(76, 110, 245, 0.055); }
+.workspace-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; }
+.workspace-row:hover { background: rgba(21, 30, 46, 0.04); }
+.workspace-mark { width: 33px; height: 33px; border-radius: 9px; display: grid; place-items: center; color: #4c6ef5; background: #edf1ff; flex: 0 0 auto; }
+.workspace-tree { padding: 4px 0 9px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(0,0,0,.035); }
+.status-dot-ok { background: #20c997; }
+.status-dot-warn { background: #f59f00; }
+
+.tree-row { width: 100%; min-height: 33px; padding-right: 8px; display: flex; align-items: center; gap: 7px; border-radius: 8px; color: #4d586b; }
+.tree-row:hover { background: rgba(76, 110, 245, 0.07); color: #29334a; }
+.tree-row-active { background: rgba(76, 110, 245, 0.1); color: #3b5bdb; }
+.tree-chevron { width: 13px; display: grid; place-items: center; flex: 0 0 auto; color: #8c96a8; }
+.folder-icon { color: #687386; flex: 0 0 auto; }
+.file-icon { color: #8c96a8; flex: 0 0 auto; }
+.tree-label { min-width: 0; flex: 1; }
+
+.workspace-tabs > .mantine-Tabs-list { gap: 6px; }
+.workspace-tabs .mantine-Tabs-tab { font-weight: 550; }
+.stat-card { background: rgba(255,255,255,.85); transition: transform .16s ease, box-shadow .16s ease; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37, 45, 63, 0.07); }
+.form-panel { background: rgba(255,255,255,.88); box-shadow: 0 7px 28px rgba(37, 45, 63, 0.035); }
+.aligned-fields .mantine-InputWrapper-description { min-height: 18px; }
+
+.result-card { background: rgba(255,255,255,.9); transition: border-color .16s ease, box-shadow .16s ease; }
+.result-card:hover { border-color: #c7d2fe; box-shadow: 0 10px 26px rgba(37, 45, 63, 0.06); }
+.result-preview { white-space: pre-wrap; line-height: 1.72; color: #4d586b; max-height: 240px; overflow: auto; padding-right: 6px; }
+.uri-code { max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-preview { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: 13px; line-height: 1.72; color: #354052; }
+
+@media (max-width: 62em) {
+  .content-wrap { padding: 26px 20px 60px; }
+}
+
+@media (max-width: 36em) {
+  .content-wrap { padding: 22px 14px 48px; }
+  .brand-icon { width: 32px; height: 32px; }
+  .result-preview { max-height: 180px; }
+}

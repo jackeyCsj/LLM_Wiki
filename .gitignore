@@ -1,21 +1,11 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.ruff_cache/
 .venv/
 .env
 dist/
 build/
 *.egg-info/
-
-# 运行生成的 workspace（索引、清单、事务日志）
+frontend/node_modules/
 workspace/
-demo-vault/
-*.sqlite
-
-# 编辑器与系统文件
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
 

@@ -109,6 +109,11 @@ def build_parser() -> argparse.ArgumentParser:
     find.add_argument("--level", default="0,1,2", help="comma-separated levels: 0,1,2")
     find.add_argument("--limit", type=int, default=10)
     find.add_argument("--json", action="store_true")
+
+    serve = commands.add_parser("serve", help="launch the local web console")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8765)
+    serve.add_argument("--no-browser", action="store_true")
     return parser
 
 
@@ -146,6 +151,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        if args.command == "serve":
+            from .webapp import run_server
+
+            run_server(host=args.host, port=args.port, open_browser=not args.no_browser)
+            return 0
         if args.command == "init":
             workspace = Workspace(args.workspace)
             workspace.initialize()

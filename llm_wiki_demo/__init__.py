@@ -6,5 +6,5 @@ from .llm import OpenAICompatibleLLM
 from .workspace import Workspace
 
 __all__ = ["Compiler", "OpenAICompatibleEmbedding", "OpenAICompatibleLLM", "Workspace"]
-__version__ = "0.2.1"
+__version__ = "0.3.0"
 
